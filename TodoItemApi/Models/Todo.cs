@@ -1,6 +1,6 @@
 ﻿using System.Reflection.Metadata;
 
-namespace TodoItemApi
+namespace TodoItemApi.Models
 {
     public class Todo
     {

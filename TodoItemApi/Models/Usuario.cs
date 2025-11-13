@@ -1,4 +1,4 @@
-﻿namespace TodoItemApi
+﻿namespace TodoItemApi.Models
 {
     public class Usuario
     {
