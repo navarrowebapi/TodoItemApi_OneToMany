@@ -24,6 +24,7 @@ namespace TodoItemApi.Controllers
                 .Include(t => t.Usuario) // inclui o usuário vinculado
                 .ToListAsync();
 
+
             return Ok(todos);
         }
 

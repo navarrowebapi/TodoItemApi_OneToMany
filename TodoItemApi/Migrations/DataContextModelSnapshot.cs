@@ -21,7 +21,56 @@ namespace TodoItemApi.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("TodoItemApi.Todo", b =>
+            modelBuilder.Entity("TodoItemApi.Models.Aluno", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("AlunoTable");
+                });
+
+            modelBuilder.Entity("TodoItemApi.Models.AlunoCurso", b =>
+                {
+                    b.Property<int>("AlunoId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CursoId")
+                        .HasColumnType("int");
+
+                    b.HasKey("AlunoId", "CursoId");
+
+                    b.HasIndex("CursoId");
+
+                    b.ToTable("AlunoCursoTable");
+                });
+
+            modelBuilder.Entity("TodoItemApi.Models.Curso", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("CursoTable");
+                });
+
+            modelBuilder.Entity("TodoItemApi.Models.Todo", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -46,7 +95,7 @@ namespace TodoItemApi.Migrations
                     b.ToTable("TodoTable");
                 });
 
-            modelBuilder.Entity("TodoItemApi.Usuario", b =>
+            modelBuilder.Entity("TodoItemApi.Models.Usuario", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -67,9 +116,28 @@ namespace TodoItemApi.Migrations
                     b.ToTable("UsuariosTable");
                 });
 
-            modelBuilder.Entity("TodoItemApi.Todo", b =>
+            modelBuilder.Entity("TodoItemApi.Models.AlunoCurso", b =>
                 {
-                    b.HasOne("TodoItemApi.Usuario", "Usuario")
+                    b.HasOne("TodoItemApi.Models.Aluno", "Aluno")
+                        .WithMany("AlunosCursos")
+                        .HasForeignKey("AlunoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("TodoItemApi.Models.Curso", "Curso")
+                        .WithMany("AlunosCursos")
+                        .HasForeignKey("CursoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Aluno");
+
+                    b.Navigation("Curso");
+                });
+
+            modelBuilder.Entity("TodoItemApi.Models.Todo", b =>
+                {
+                    b.HasOne("TodoItemApi.Models.Usuario", "Usuario")
                         .WithMany("AFazeres")
                         .HasForeignKey("UsuarioId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -78,7 +146,17 @@ namespace TodoItemApi.Migrations
                     b.Navigation("Usuario");
                 });
 
-            modelBuilder.Entity("TodoItemApi.Usuario", b =>
+            modelBuilder.Entity("TodoItemApi.Models.Aluno", b =>
+                {
+                    b.Navigation("AlunosCursos");
+                });
+
+            modelBuilder.Entity("TodoItemApi.Models.Curso", b =>
+                {
+                    b.Navigation("AlunosCursos");
+                });
+
+            modelBuilder.Entity("TodoItemApi.Models.Usuario", b =>
                 {
                     b.Navigation("AFazeres");
                 });
